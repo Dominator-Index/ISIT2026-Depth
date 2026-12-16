@@ -27,17 +27,17 @@ Table 1 的 $t$ 表示 GD 更新次数。表中列出本次实验代入参数后
 
 图 1 覆盖 120 个点，图 3 的补充对照再增加 30 个点。按奇异方向分组后，用最小比值检验下界，用最大比值检验上界。
 
-$$
+```math
 \rho_{\min}=\frac{\min\lambda_{\mathrm{dom}}}{\max\lambda_{\mathrm{bulk}}},
 \qquad
 \rho_{\max}=\frac{\max\lambda_{\mathrm{dom}}}{\min\lambda_{\mathrm{bulk}}}.
-$$
+```
 
 全部 150 个点均满足
 
-$$
+```math
 B_{\mathrm{low}}\le\rho_{\min}\le\rho_{\mathrm{mean}}\le\rho_{\max}\le 4L.
-$$
+```
 
 下表前四行按图 1 从左到右、从上到下排列，末行为图 3 的补充对照。
 
@@ -61,24 +61,24 @@ $$
 
 **左上 · 最小谱比值（Worst-case spectral ratio）**
 
-$$
+```math
 \rho_{\min}(L)=
-\frac{\min\lambda_{\mathrm{dom}}(H_{t_*(L)})}
-     {\max\lambda_{\mathrm{bulk}}(H_{t_*(L)})}.
-$$
+\frac{\min\lambda_{\mathrm{dom}}(H_{t_{\ast}(L)})}
+     {\max\lambda_{\mathrm{bulk}}(H_{t_{\ast}(L)})}.
+```
 
 **右上 · 按深度归一化的谱比值（Ratio divided by depth）**
 
-$$
+```math
 \frac{\rho_{\min}(L)}{L}
 =
-\frac{\min\lambda_{\mathrm{dom}}(H_{t_*(L)})}
-     {L\max\lambda_{\mathrm{bulk}}(H_{t_*(L)})}.
-$$
+\frac{\min\lambda_{\mathrm{dom}}(H_{t_{\ast}(L)})}
+     {L\max\lambda_{\mathrm{bulk}}(H_{t_{\ast}(L)})}.
+```
 
 **左下 · 相邻深度的局部斜率（Local slope between adjacent depths）**
 
-$$
+```math
 \begin{aligned}
 b_{\mathrm{local}}(L)
 &=\frac{\ln\rho_{\min}(L)-\ln\rho_{\min}(L-1)}
@@ -86,26 +86,26 @@ b_{\mathrm{local}}(L)
 &=\frac{\ln\!\left(\rho_{\min}(L)/\rho_{\min}(L-1)\right)}
         {\ln\!\left(L/(L-1)\right)},\qquad L=4,\ldots,32.
 \end{aligned}
-$$
+```
 
 **右下 · 目标训练步数（Target GD steps）**
 
-$$
+```math
 \eta(L)=0.999999\,\eta_{\max}(L),\qquad
-t_*(L)=\left\lceil\frac{\tau(L)}{\eta(L)}\right\rceil.
-$$
+t_{\ast}(L)=\left\lceil\frac{\tau(L)}{\eta(L)}\right\rceil.
+```
 
-$$
-\underbrace{m(L)}_{\text{实际递推步数}}=\min\{t_*(L),10^7\},
+```math
+\underbrace{m(L)}_{\text{实际递推步数}}=\min\left(t_{\ast}(L),10^7\right),
 \qquad
-\underbrace{N(L)}_{\text{尾段估计步数}}=t_*(L)-m(L).
-$$
+\underbrace{N(L)}_{\text{尾段估计步数}}=t_{\ast}(L)-m(L).
+```
 
 水平虚线对应 $10^7$ 步，空心圆对应 $N(L)>0$ 的采样点。
 
 ### 2.2 表中深度区间的拟合斜率
 
-$$
+```math
 \begin{aligned}
 \mathcal L&=\{8,\ldots,32\}\quad\text{或}\quad\{24,\ldots,32\},\\
 x_L&=\ln L,\qquad y_L=\ln\rho_{\min}(L),\\
@@ -114,7 +114,7 @@ x_L&=\ln L,\qquad y_L=\ln\rho_{\min}(L),\\
 b&=\frac{\sum_{L\in\mathcal L}(x_L-\bar x)(y_L-\bar y)}
 {\sum_{L\in\mathcal L}(x_L-\bar x)^2}.
 \end{aligned}
-$$
+```
 
 | 论文步数条件 $t$ | 目标有效时长 $\tau$ | 参数 | 下界主项 | $b$，8–32 层 | $b$，24–32 层 | 32 层 $\rho_{\min}$ |
 |---|---|---|---|---:|---:|---:|
@@ -147,27 +147,27 @@ Table 1 前三行的上下界并不同阶，不能直接把下界里的指数当
 
 ## 4. 每个深度具体在哪一步停止？
 
-**论文 Table 1 的 $t$ 表示 GD 更新次数。** 将目标有效时长 $\tau(L)$ 除以该深度的学习率 $\eta(L)$，再向上取整，得到满足论文条件的最小整数步数 $t_*$。同一深度的五种方案共用学习率。
+**论文 Table 1 的 $t$ 表示 GD 更新次数。** 将目标有效时长 $\tau(L)$ 除以该深度的学习率 $\eta(L)$，再向上取整，得到满足论文条件的最小整数步数 $t_{\ast}$。同一深度的五种方案共用学习率。
 
-$$
+```math
 t\geq\frac{\tau(L)}{\eta(L)},\qquad
-t_*=\left\lceil\frac{\tau(L)}{\eta(L)}\right\rceil.
-$$
+t_{\ast}=\left\lceil\frac{\tau(L)}{\eta(L)}\right\rceil.
+```
 
 例如 $L=8$、$p=1.5$ 时，有效时长为 $8^3-1=511$，学习率约为 $0.00512547714$，因此目标为 $\lceil511/0.00512547714\rceil=99{,}699$ 步。这一组逐步递推到目标。
 
 **105 个点逐步递推到目标步数。另 45 个点在第 10,000,000 步停止递推，再估计剩余时段。** 这里每个采样点独立从初始状态计算。停止位置由预设时长和计算上限决定，没有用损失阈值提前停止。
 
-设 $t_*$ 为目标步数，$m$ 为实际完成的标量递推步数。同一深度共用学习率 $\eta=0.999999\eta_{\max}$。
+设 $t_{\ast}$ 为目标步数，$m$ 为实际完成的标量递推步数。同一深度共用学习率 $\eta=0.999999\eta_{\max}$。
 
-$$
-t_*=\left\lceil\frac{\tau(L)}{\eta}\right\rceil,\qquad
-m=\min(t_*,10^7),\qquad N=t_*-m.
-$$
+```math
+t_{\ast}=\left\lceil\frac{\tau(L)}{\eta}\right\rceil,\qquad
+m=\min(t_{\ast},10^7),\qquad N=t_{\ast}-m.
+```
 
 例如 $L=32$ 时，学习率约为 $0.000121059425$。五种方案的具体记录如下。
 
-| 有效时长 | 目标步数 $t_*$ | 实际停止步数 $m$ | 尾段估计步数 $N$ |
+| 有效时长 | 目标步数 $t_{\ast}$ | 实际停止步数 $m$ | 尾段估计步数 $N$ |
 |---|---:|---:|---:|
 | $L^3-1$ | 270,668,724 | 10,000,000 | 260,668,724 |
 | $e^{\sqrt L}-1$ | 2,356,255 | 2,356,255 | 0 |
@@ -216,7 +216,7 @@ $$
 
 ### 4.2 全部深度的目标步数
 
-以下是图中各点对应的目标步数 $t_*$。带 † 的目标值包含尾段估计。各深度的学习率见[目标步数与学习率表](table1_S1/steps.md)。
+以下是图中各点对应的目标步数 $t_{\ast}$。带 † 的目标值包含尾段估计。各深度的学习率见[目标步数与学习率表](table1_S1/steps.md)。
 
 | $L$ | $L^3-1$ | $e^{\sqrt L}-1$ | $e^{0.5L^{2/3}}-1$ | $e^{L^{2/3}}-1$ | $e^L-1$ |
 |---:|---:|---:|---:|---:|---:|
@@ -257,16 +257,16 @@ $$
 
 在共同奇异向量基中，前四个方向保持不动。每个额外方向的各层权重相同，记为 $w$。离散 GD 严格化简为 $w_{k+1}=w_k(1-\eta w_k^q)$，其中 $q=2L-2$。用 $y=w^{-q}$ 得到
 
-$$
+```math
 y_{k+1}=y_k(1-\eta/y_k)^{-q},\qquad e_k=y_k^{-L/q}.
-$$
+```
 
 105 个检查点逐步计算至指定时刻。另 45 个超长时段先迭代一千万步，再估计尾段。逐步计算用六阶展开累加线性项以外的修正。尾段用 $y_{m+j}\ge y_m+jq\eta$ 和二阶泰勒余项控制增长。令 $N$ 为剩余步数，尾段超过线性外推的部分介于 0 和下式之间，取区间中点计算谱。
 
-$$
+```math
 \frac{q(q+1)\eta^2}{2}(1-\eta/y_m)^{-q-2}
 \left[\frac{1}{y_m}+\frac{\log(1+Nq\eta/y_m)}{q\eta}\right].
-$$
+```
 
 尾段估计区间相对宽度最大约 $1.90\times10^{-8}$，该数只衡量尾段的 $y$，不包括舍入或谱计算误差。以相同离散采样时间独立代入梯度流闭式解，150 个点的比值最大相对差约 $6.8\times10^{-7}$。另在 8、32 层的 $0.1\le\tau\le1000$ 做了 40 点交叉检查，最大相对差约 $2.6\times10^{-7}$。
 
